@@ -1579,7 +1579,7 @@ describe("reactive authentication", () => {
         access_token: EXCHANGED_TOKEN,
         token_type: "Bearer" as const,
         issued_token_type:
-          "urn:ietf:params:oauth:token-type:access_token" as const,
+          "urn:ietf:params:oauth:token-type:id_token" as const,
         expires_in: expiresIn,
       });
 

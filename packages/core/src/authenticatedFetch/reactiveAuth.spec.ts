@@ -561,7 +561,7 @@ describe("reactive authentication cache", () => {
   const token = (accessToken: string): TokenResponse => ({
     access_token: accessToken,
     token_type: "Bearer",
-    issued_token_type: "urn:ietf:params:oauth:token-type:access_token",
+    issued_token_type: "urn:ietf:params:oauth:token-type:id_token",
     expires_in: 300,
   });
 
