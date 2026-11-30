@@ -738,7 +738,7 @@ describe("reactive authentication", () => {
   const tokenResponse = (overrides: Record<string, unknown> = {}) => ({
     access_token: EXCHANGED_TOKEN,
     token_type: "Bearer",
-    issued_token_type: "urn:ietf:params:oauth:token-type:access_token",
+    issued_token_type: "urn:ietf:params:oauth:token-type:id_token",
     expires_in: 300,
     ...overrides,
   });

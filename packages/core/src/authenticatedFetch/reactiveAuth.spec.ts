@@ -71,7 +71,7 @@ const validAsMetadata = () => ({
 const validTokenResponse = () => ({
   access_token: "some.exchanged.token",
   token_type: "Bearer",
-  issued_token_type: "urn:ietf:params:oauth:token-type:access_token",
+  issued_token_type: "urn:ietf:params:oauth:token-type:id_token",
   expires_in: 300,
 });
 
@@ -403,7 +403,7 @@ describe("exchange", () => {
     expect(Object.fromEntries(body.entries())).toStrictEqual({
       grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
       subject_token: SUBJECT_TOKEN,
-      subject_token_type: "urn:ietf:params:oauth:token-type:access_token",
+      subject_token_type: "urn:ietf:params:oauth:token-type:id_token",
       audience: AUDIENCE,
       resource: RESOURCE,
     });

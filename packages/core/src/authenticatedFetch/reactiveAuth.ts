@@ -202,7 +202,7 @@ export function parseAuthnChallenge(header: string): AuthnChallenge {
 
 const SUPPORTED_TOKEN_TYPES = ["Bearer", "DPoP"] as const;
 const SUPPORTED_ISSUED_TOKEN_TYPES = [
-  "urn:ietf:params:oauth:token-type:access_token",
+  "urn:ietf:params:oauth:token-type:id_token",
 ] as const;
 
 type TokenResponse = {
@@ -273,7 +273,7 @@ export async function exchange(
     body: new URLSearchParams({
       grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
       subject_token: token,
-      subject_token_type: "urn:ietf:params:oauth:token-type:access_token",
+      subject_token_type: "urn:ietf:params:oauth:token-type:id_token",
       audience,
       resource,
     }),
