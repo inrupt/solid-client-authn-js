@@ -1578,8 +1578,7 @@ describe("reactive authentication", () => {
       const withExpiresIn = (expiresIn?: number) => ({
         access_token: EXCHANGED_TOKEN,
         token_type: "Bearer" as const,
-        issued_token_type:
-          "urn:ietf:params:oauth:token-type:id_token" as const,
+        issued_token_type: "urn:ietf:params:oauth:token-type:id_token" as const,
         expires_in: expiresIn,
       });
 
