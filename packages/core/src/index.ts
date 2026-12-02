@@ -140,9 +140,7 @@ export {
   RefreshOptions,
 } from "./authenticatedFetch/fetchFactory";
 
-export {
-  exchange
-} from "./authenticatedFetch/reactiveAuth"
+export { exchange } from "./authenticatedFetch/reactiveAuth";
 
 export {
   ITokenRefresher,

@@ -190,7 +190,7 @@ export const tokenCacheTtl = (token: TokenResponse): number =>
 
 async function discoverResourceMetadata(
   url: string,
-  discoveryFetch: typeof fetch
+  discoveryFetch: typeof fetch,
 ): Promise<ProtectedResourceMetadata | undefined> {
   const key = cacheKey(url);
   if (key === undefined) {
@@ -214,7 +214,7 @@ async function discoverResourceMetadata(
 
 async function discoverAsMetadata(
   authorizationServer: string,
-  discoveryFetch: typeof fetch
+  discoveryFetch: typeof fetch,
 ): Promise<AuthorizationServerMetadata | undefined> {
   const key = cacheKey(authorizationServer);
   if (key === undefined) {
@@ -248,7 +248,7 @@ async function discoverAsMetadata(
 /**
  * Discover the Protected Resource and Authorization Server
  * based on the authentication challenge.
- * 
+ *
  * @param unauthResponse  the response including the authentication challenge
  * @param schemes         the supported schemes, ordered by preference
  * @param options         options: a custom fetch for discovery
@@ -261,14 +261,16 @@ export async function reactiveDiscovery(
   schemes: (typeof SUPPORTED_AUTHN_SCHEMES)[number][],
   options?: Partial<{
     customFetch: typeof fetch;
-  }>
-): Promise<{
-  resourceMetadata: ProtectedResourceMetadata,
-  authServerMetadata: AuthorizationServerMetadata
-} | undefined> {
-  const discoveryFetch = options?.customFetch !== undefined
-    ? options?.customFetch
-    : fetch;
+  }>,
+): Promise<
+  | {
+      resourceMetadata: ProtectedResourceMetadata;
+      authServerMetadata: AuthorizationServerMetadata;
+    }
+  | undefined
+> {
+  const discoveryFetch =
+    options?.customFetch !== undefined ? options?.customFetch : fetch;
   // Discovery
   if (!unauthResponse.headers.has("WWW-Authenticate")) {
     return undefined;
@@ -277,14 +279,17 @@ export async function reactiveDiscovery(
     unauthResponse.headers.get("WWW-Authenticate") as string,
   );
   const resourceMetadataUrl = schemes
-    .map(scheme => challenges[scheme])
+    .map((scheme) => challenges[scheme])
     .map((params) => params?.resource_metadata)
     .find((url) => url !== undefined);
 
   if (resourceMetadataUrl === undefined) {
     return undefined;
   }
-  const resourceMeta = await discoverResourceMetadata(resourceMetadataUrl, discoveryFetch);
+  const resourceMeta = await discoverResourceMetadata(
+    resourceMetadataUrl,
+    discoveryFetch,
+  );
   if (
     resourceMeta === undefined ||
     !hasAuthServer(resourceMeta) ||
@@ -293,7 +298,8 @@ export async function reactiveDiscovery(
     return undefined;
   }
   // Native clients will not set the Response.url.
-  const challengerUrl = unauthResponse.url === "" ? requestUrl : unauthResponse.url;
+  const challengerUrl =
+    unauthResponse.url === "" ? requestUrl : unauthResponse.url;
   // RFC 9728 section 3.3: the metadata must describe the resource being accessed, otherwise
   // it must not be used. This enforces it for both the original request target, and
   // the potentially redirected final resource which sent the authentication challenge.
@@ -305,17 +311,15 @@ export async function reactiveDiscovery(
   }
   const asMeta = await discoverAsMetadata(
     resourceMeta.authorization_servers[0],
-    discoveryFetch
+    discoveryFetch,
   );
-  if (
-    asMeta === undefined
-  ) {
+  if (asMeta === undefined) {
     return undefined;
   }
   return {
     authServerMetadata: asMeta,
-    resourceMetadata: resourceMeta
-  }
+    resourceMetadata: resourceMeta,
+  };
 }
 
 /**
@@ -347,21 +351,22 @@ async function reactiveAuth(
   }
   // Prefer the DPoP scheme if a key is present.
   const schemes: (typeof SUPPORTED_AUTHN_SCHEMES)[number][] =
-    keyPair !== undefined
-      ? ["DPoP", "Bearer"]
-      : ["Bearer"];
+    keyPair !== undefined ? ["DPoP", "Bearer"] : ["Bearer"];
   // Discovery
   const discoveredMeta = await reactiveDiscovery(
     toUrlString(url),
     unauthResponse,
-    schemes, {
-      customFetch: _fetch
-    }
+    schemes,
+    {
+      customFetch: _fetch,
+    },
   );
-  if (discoveredMeta === undefined ||
+  if (
+    discoveredMeta === undefined ||
     !discoveredMeta.authServerMetadata.grant_types_supported.includes(
       "urn:ietf:params:oauth:grant-type:token-exchange",
-  )) {
+    )
+  ) {
     return unauthResponse;
   }
   // Token exchange. There is no cached token for this resource at this point: the resource
@@ -372,9 +377,10 @@ async function reactiveAuth(
       discoveredMeta.authServerMetadata.token_endpoint,
       discoveredMeta.authServerMetadata.issuer,
       discoveredMeta.resourceMetadata.resource,
-      keyPair, {
-        customFetch: _fetch
-      }
+      keyPair,
+      {
+        customFetch: _fetch,
+      },
     );
     const ttl = tokenCacheTtl(tokens);
     const key = cacheKey(discoveredMeta.resourceMetadata.resource);

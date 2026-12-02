@@ -275,12 +275,11 @@ export async function exchange(
   resource: string,
   dpopKey?: KeyPair,
   options?: Partial<{
-    customFetch: typeof fetch
-  }>
+    customFetch: typeof fetch;
+  }>,
 ): Promise<TokenResponse> {
-  const exchangeFetch = options?.customFetch !== undefined
-    ? options?.customFetch
-    : fetch;
+  const exchangeFetch =
+    options?.customFetch !== undefined ? options?.customFetch : fetch;
   const xchangeHeaders = new Headers({
     "Content-type": "application/x-www-form-urlencoded",
   });
