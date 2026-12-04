@@ -31,7 +31,7 @@
     "@inrupt/oidc-client-ext": "^5.0.3",
     "@inrupt/solid-client-authn-core": "^5.0.3",
     "events": "^3.3.0",
-    "jose": "^6.2.18",
+    "jose": "^6.2.19",
     "uuid": "^14.0.3"
   },
   "publishConfig": {
