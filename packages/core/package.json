@@ -37,7 +37,7 @@
   "dependencies": {
     "events": "^3.3.0",
     "jose": "^6.2.19",
-    "lru-cache": "^11.5.3",
+    "lru-cache": "^11.5.4",
     "uuid": "^14.0.3"
   },
   "publishConfig": {
