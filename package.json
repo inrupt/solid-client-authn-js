@@ -48,7 +48,7 @@
     "@inrupt/jest-jsdom-polyfills": "^4.1.6",
     "@inrupt/solid-client": "^4.0.0",
     "@playwright/test": "^1.66.0",
-    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-node-resolve": "^16.1.0",
     "@rollup/plugin-terser": "^1.1.0",
     "@types/cookie-session": "^2.0.49",
