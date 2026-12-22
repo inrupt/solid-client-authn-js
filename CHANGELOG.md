@@ -30,8 +30,21 @@ The following changes have been implemented but not released yet:
 
 ### New features
 
+#### core
+
+- In order to support use cases where the ID Token returned by the OpenID Provider should be exchanged for an Access
+  Token at an Authorization Server before being able to make authenticated requests to a protected Resource Server,
+  the `core` module has two new features:
+  - OAuth 2.0 Protected Resource metadata (RFC9728) and Authorization Server metadata (RFC8414) discovery support:
+    the core module now exports `reactiveDiscovery`, a function that will parse the `WWW-Authenticate` challenge
+    from a 401 response, and discover the linked OAuth protected Resource and Authorization Server if any. 
+  - OAuth 2.0 Token Exchange support (RFC8693): The core module now exposes a `exchange` function that performs a token
+    exchange with an OAuth Authorization Server supporting the token exchange grant. 
+
 #### browser and node
 
+- If the target resource of a fetch is an OAuth protected resource, the Session fetch function, once authenticated,
+  performs reactive discovery of the Authorization Server and exchanges the Session's ID token if that is supported.
 - DPoP proofs sent along with an access token to a protected resource now include
   the `ath` claim (hash of the access token), as required by [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449.html#section-4.2).
   To support this, `createDpopHeader` accepts an optional `accessToken` parameter.
